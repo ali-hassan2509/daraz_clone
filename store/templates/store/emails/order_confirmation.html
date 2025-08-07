@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Order Confirmation</title>
+</head>
+<body style="font-family: sans-serif;">
+    <p>Hi {{ user.first_name|default:user.email }},</p>
+    <p>Thank you for your order! This is a confirmation that your order has been successfully placed.</p>
+    <h3>Order Number: {{ order.order_number }}</h3>
+    <h4>Order Summary:</h4>
+    <table border="1" cellpadding="10" cellspacing="0" style="width: 100%;">
+        <thead>
+            <tr>
+                <th>Product</th>
+                <th>Quantity</th>
+                <th>Price</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for item in order.items.all %}
+            <tr>
+                <td>{{ item.product.name }}</td>
+                <td>{{ item.quantity }}</td>
+                <td>${{ item.price }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+        <tfoot>
+            <tr>
+                <td colspan="2" style="text-align: right;"><strong>Total:</strong></td>
+                <td><strong>${{ order.order_total }}</strong></td>
+            </tr>
+        </tfoot>
+    </table>
+    <h4>Shipping Address:</h4>
+    <p>
+        {{ order.shipping_address.full_name }}<br>
+        {{ order.shipping_address.address_line_1 }}<br>
+        {{ order.shipping_address.city }}, {{ order.shipping_address.postal_code }}<br>
+        Phone: {{ order.shipping_address.phone }}
+    </p>
+    <p>Thanks for shopping with us!</p>
+    <p>The Daraz Clone Team</p>
+</body>
+</html>

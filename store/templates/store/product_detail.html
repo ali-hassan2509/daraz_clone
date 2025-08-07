@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}
+    {{ product.name }}
+{% endblock %}
+
+{% block content %}
+<div class="bg-white rounded-lg shadow-lg overflow-hidden">
+    <div class="md:flex">
+        <!-- Product Image -->
+        <div class="md:w-1/2">
+            <img class="h-full w-full object-cover" src="{% if product.image %}{{ product.image.url }}{% else %}{% static 'images/placeholder.png' %}{% endif %}" alt="{{ product.name }}">
+        </div>
+        <!-- Product Details -->
+        <div class="p-8 md:w-1/2 flex flex-col justify-center">
+            <p class="text-sm text-gray-500">Category: <a href="{{ product.category.get_absolute_url }}" class="text-orange-500 hover:underline">{{ product.category }}</a></p>
+            <h1 class="text-4xl font-bold text-gray-900 mt-2">{{ product.name }}</h1>
+            <p class="text-3xl font-light text-orange-600 mt-4">${{ product.price }}</p>
+            
+            <div class="mt-6 text-gray-700 leading-relaxed">
+                {{ product.description|linebreaks }}
+            </div>
+            
+            <div class="mt-8">
+                {% if product.is_available %}
+                    <a href="{% url 'store:add_to_cart' product.id %}" class="inline-block w-full text-center bg-orange-500 text-white font-bold py-3 px-6 rounded-lg hover:bg-orange-600 transition-colors text-lg">
+                        Add to Cart
+                    </a>
+                {% else %}
+                    <p class="text-red-500 font-semibold bg-red-100 p-3 rounded-lg">This product is currently out of stock.</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

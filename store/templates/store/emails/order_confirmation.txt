@@ -1,0 +1,23 @@
+Hi {{ user.first_name|default:user.email }},
+
+Thank you for your order! This is a confirmation that your order has been successfully placed.
+
+Order Number: {{ order.order_number }}
+-----------------------------------
+
+Order Summary:
+{% for item in order.items.all %}
+- {{ item.product.name }} (Quantity: {{ item.quantity }}) - ${{ item.price }}
+{% endfor %}
+
+-----------------------------------
+Total: ${{ order.order_total }}
+
+Shipping Address:
+{{ order.shipping_address.full_name }}
+{{ order.shipping_address.address_line_1 }}
+{{ order.shipping_address.city }}, {{ order.shipping_address.postal_code }}
+Phone: {{ order.shipping_address.phone }}
+
+Thanks for shopping with us!
+The Daraz Clone Team

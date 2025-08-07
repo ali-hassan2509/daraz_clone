@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Your Shopping Cart{% endblock %}
+
+{% block content %}
+<div class="bg-white shadow-lg rounded-lg p-6 md:p-8">
+    {% if not cart_items %}
+        <!-- EMPTY CART STATE: No changes needed here, it's already perfect. -->
+        <div class="text-center py-12">
+            <svg class="mx-auto h-16 w-16 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+            </svg>
+            <h2 class="mt-4 text-2xl font-bold text-gray-800">Your Shopping Cart is Empty</h2>
+            <p class="mt-2 text-gray-600">Looks like you haven't added anything to your cart yet.</p>
+            <a href="{% url 'pages:home' %}" class="mt-6 inline-block bg-orange-500 text-white font-bold py-2 px-6 rounded-lg hover:bg-orange-600 transition-colors">Continue Shopping</a>
+        </div>
+    {% else %}
+        <!-- CART WITH ITEMS STATE -->
+        <h1 class="text-3xl font-bold text-gray-900 mb-6 border-b pb-4">Your Shopping Cart</h1>
+        
+        <!-- Cart Items Table -->
+        <div class="flow-root">
+            <ul role="list" class="-my-6 divide-y divide-gray-200">
+                {% for cart_item in cart_items %}
+                <li class="flex py-6">
+                    <div class="h-24 w-24 flex-shrink-0 overflow-hidden rounded-md border border-gray-200">
+                        <img src="{% if cart_item.product.image %}{{ cart_item.product.image.url }}{% endif %}" alt="{{ cart_item.product.name }}" class="h-full w-full object-cover object-center">
+                    </div>
+                    <div class="ml-4 flex flex-1 flex-col">
+                        <div>
+                            <div class="flex justify-between text-base font-medium text-gray-900">
+                                <h3><a href="{{ cart_item.product.get_absolute_url }}">{{ cart_item.product.name }}</a></h3>
+                                <p class="ml-4">${{ cart_item.sub_total }}</p>
+                            </div>
+                            <p class="mt-1 text-sm text-gray-500">${{ cart_item.product.price }} each</p>
+                        </div>
+                        <div class="flex flex-1 items-end justify-between text-sm">
+                            <div class="flex items-center space-x-3 border rounded-full px-3 py-1">
+                                <a href="{% url 'store:remove_from_cart' cart_item.product.id %}" class="text-xl font-bold text-gray-500 hover:text-red-500">-</a>
+                                <span class="font-medium text-gray-800">{{ cart_item.quantity }}</span>
+                                <a href="{% url 'store:add_to_cart' cart_item.product.id %}" class="text-xl font-bold text-gray-500 hover:text-green-500">+</a>
+                            </div>
+                        </div>
+                    </div>
+                </li>
+                {% endfor %}
+            </ul>
+        </div>
+        
+        <!-- Order Summary and Checkout Button -->
+        <div class="border-t border-gray-200 px-4 py-6 sm:px-6 mt-6">
+            <div class="flex justify-between text-lg font-bold text-gray-900">
+                <p>Subtotal</p>
+                <p>${{ total }}</p>
+            </div>
+            <p class="mt-1 text-sm text-gray-500">Shipping and taxes calculated at checkout.</p>
+            
+            <!-- *** THE FIX IS HERE *** -->
+            <!-- These buttons are now inside the 'else' block, so they only show when the cart has items. -->
+            <div class="mt-6">
+                <a href="{% url 'store:checkout' %}" class="flex items-center justify-center rounded-md border border-transparent bg-orange-500 px-6 py-3 text-base font-medium text-white shadow-sm hover:bg-orange-600">
+                    Proceed to Checkout
+                </a>
+            </div>
+            <div class="mt-6 flex justify-center text-center text-sm text-gray-500">
+                <p>or <a href="{% url 'pages:home' %}" class="font-medium text-orange-600 hover:text-orange-500">Continue Shopping<span aria-hidden="true"> →</span></a></p>
+            </div>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

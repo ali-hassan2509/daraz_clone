@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}
+    {% if category %}{{ category.name }}{% else %}All Products{% endif %}
+{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="row">
+        <!-- Sidebar for Categories -->
+        <div class="col-lg-3">
+            <h3 class="my-4">Categories</h3>
+            <div class="list-group">
+                <a href="{% url 'store:product_list' %}" class="list-group-item {% if not category %}active{% endif %}">All Products</a>
+                {% for c in categories %}
+                    <a href="{{ c.get_absolute_url }}" class="list-group-item {% if category.slug == c.slug %}active{% endif %}">{{ c.name }}</a>
+                {% endfor %}
+            </div>
+        </div>
+
+        <!-- Main Content for Products -->
+        <div class="col-lg-9">
+            <h1 class="my-4">{% if category %}{{ category.name }}{% else %}All Products{% endif %}</h1>
+            <div class="row">
+                {% for product in products %}
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="card h-100">
+                        <a href="{{ product.get_absolute_url }}">
+                            <img class="card-img-top" src="{% if product.image %}{{ product.image.url }}{% else %}{% static 'images/placeholder.png' %}{% endif %}" alt="{{ product.name }}">
+                        </a>
+                        <div class="card-body">
+                            <h5 class="card-title">
+                                <a href="{{ product.get_absolute_url }}">{{ product.name }}</a>
+                            </h5>
+                            <h6>${{ product.price }}</h6>
+                            <p class="card-text">{{ product.description|truncatewords:20 }}</p>
+                        </div>
+                        <div class="card-footer text-center">
+                            <a href="{% url 'store:add_to_cart' product.id %}" class="btn btn-primary">Add to Cart</a>
+                        </div>
+                    </div>
+                </div>
+                {% empty %}
+                <div class="col-12">
+                    <p>There are no products in this category.</p>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,58 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Welcome to Daraz Clone{% endblock %}
+
+{% block content %}
+
+<!-- Hero/Title Section -->
+<div class="text-center mb-12">
+    <h1 class="text-4xl md:text-5xl font-extrabold text-gray-900">Discover Our Products</h1>
+    <p class="mt-4 max-w-2xl mx-auto text-lg text-gray-600">
+        Browse our collection of high-quality items, curated just for you. Find what you love, and we'll handle the rest.
+    </p>
+</div>
+
+<!-- Product Grid -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
+    {% for product in products %}
+    <div class="bg-white rounded-lg shadow-lg overflow-hidden flex flex-col transform hover:-translate-y-2 transition-all duration-300">
+        <a href="{{ product.get_absolute_url }}" class="block">
+            <!-- Product Image -->
+            <div class="h-64 w-full">
+                <img class="h-full w-full object-cover" 
+                     src="{% if product.image %}{{ product.image.url }}{% else %}{% static 'images/placeholder.png' %}{% endif %}" 
+                     alt="{{ product.name }}">
+            </div>
+        </a>
+        
+        <!-- Product Details -->
+        <div class="p-5 flex flex-col flex-grow">
+            <p class="text-sm text-gray-500">{{ product.category.name }}</p>
+            <h2 class="mt-2 text-lg font-semibold text-gray-800 truncate">
+                <a href="{{ product.get_absolute_url }}" class="hover:text-orange-500 transition-colors">
+                    {{ product.name }}
+                </a>
+            </h2>
+            
+            <!-- Spacer to push price and button to the bottom -->
+            <div class="flex-grow"></div>
+            
+            <div class="mt-4 flex items-center justify-between">
+                <p class="text-xl font-bold text-gray-900">${{ product.price }}</p>
+                <a href="{% url 'store:add_to_cart' product.id %}" 
+                   class="bg-orange-100 text-orange-600 font-semibold py-2 px-4 rounded-lg hover:bg-orange-500 hover:text-white transition-colors">
+                    Add to Cart
+                </a>
+            </div>
+        </div>
+    </div>
+    {% empty %}
+    <div class="col-span-full bg-white p-8 rounded-lg shadow-lg text-center">
+        <h3 class="text-2xl font-bold text-gray-800">No Products Yet</h3>
+        <p class="mt-2 text-gray-600">Please check back later, or if you are the admin, add some products!</p>
+    </div>
+    {% endfor %}
+</div>
+
+{% endblock %}
